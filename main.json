@@ -1,0 +1,1423 @@
+{
+	"info": {
+		"_postman_id": "824fa5f5-d852-4891-9c11-3ee246393662",
+		"name": "MEXC Futures API",
+		"description": "Postman collection for the MEXC Futures API, generated from Python client code. Handles authentication automatically via a pre-request script.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "6099662"
+	},
+	"item": [
+		{
+			"name": "Account",
+			"item": [
+				{
+					"name": "Get User Assets",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/account/assets",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"account",
+								"assets"
+							]
+						},
+						"description": "Get all assets of the user."
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Asset (by currency)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/account/asset/:currency",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"account",
+								"asset",
+								":currency"
+							],
+							"variable": [
+								{
+									"key": "currency",
+									"value": "USDT",
+									"description": "For example, USDT"
+								}
+							]
+						},
+						"description": "Get a specific asset of the user by currency."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Asset Transfer Records",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/account/transfer_record?page_num=1&page_size=20",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"account",
+								"transfer_record"
+							],
+							"query": [
+								{
+									"key": "currency",
+									"value": "USDT",
+									"description": "(Optional) Currency, e.g., USDT",
+									"disabled": true
+								},
+								{
+									"key": "state",
+									"value": "SUCCESS",
+									"description": "(Optional) State, e.g., WAIT, SUCCESS, FAILED",
+									"disabled": true
+								},
+								{
+									"key": "type",
+									"value": "IN",
+									"description": "(Optional) Type, e.g., IN, OUT",
+									"disabled": true
+								},
+								{
+									"key": "page_num",
+									"value": "1",
+									"description": "(Optional) Page number, default 1"
+								},
+								{
+									"key": "page_size",
+									"value": "20",
+									"description": "(Optional) Page size, default 20"
+								}
+							]
+						},
+						"description": "Get asset transfer records."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints related to user account information."
+		},
+		{
+			"name": "Position",
+			"item": [
+				{
+					"name": "Get Historical Positions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/position/list/history_positions?page_num=1&page_size=20",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"position",
+								"list",
+								"history_positions"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "BTC_USDT",
+									"description": "(Optional) Contract symbol, e.g., BTC_USDT",
+									"disabled": true
+								},
+								{
+									"key": "type",
+									"value": "1",
+									"description": "(Optional) Position type (1: Long, 2: Short)",
+									"disabled": true
+								},
+								{
+									"key": "page_num",
+									"value": "1",
+									"description": "(Optional) Page number, default 1"
+								},
+								{
+									"key": "page_size",
+									"value": "20",
+									"description": "(Optional) Page size, default 20"
+								}
+							]
+						},
+						"description": "Get historical positions."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Open Positions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/position/open_positions",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"position",
+								"open_positions"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "BTC_USDT",
+									"description": "(Optional) Contract symbol, e.g., BTC_USDT",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get currently open positions."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Funding Records",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/position/funding_records?page_num=1&page_size=20",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"position",
+								"funding_records"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "BTC_USDT",
+									"description": "(Optional) Contract symbol, e.g., BTC_USDT",
+									"disabled": true
+								},
+								{
+									"key": "position_id",
+									"value": "12345",
+									"description": "(Optional) Position ID",
+									"disabled": true
+								},
+								{
+									"key": "page_num",
+									"value": "1",
+									"description": "(Optional) Page number, default 1"
+								},
+								{
+									"key": "page_size",
+									"value": "20",
+									"description": "(Optional) Page size, default 20"
+								}
+							]
+						},
+						"description": "Get funding records for positions."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints related to positions."
+		},
+		{
+			"name": "Order",
+			"item": [
+				{
+					"name": "Get Current Pending Orders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/order/list/open_orders?page_num=1&page_size=20",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"order",
+								"list",
+								"open_orders"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "BTC_USDT",
+									"description": "(Optional) Contract symbol",
+									"disabled": true
+								},
+								{
+									"key": "page_num",
+									"value": "1",
+									"description": "(Optional) Page number"
+								},
+								{
+									"key": "page_size",
+									"value": "20",
+									"description": "(Optional) Page size"
+								}
+							]
+						},
+						"description": "Get current pending orders."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Historical Orders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/order/list/history_orders?page_num=1&page_size=20",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"order",
+								"list",
+								"history_orders"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "BTC_USDT",
+									"description": "(Optional) Contract symbol",
+									"disabled": true
+								},
+								{
+									"key": "states",
+									"value": "3,4",
+									"description": "(Optional) Order states (comma-separated, e.g., 3 for Completed, 4 for Cancelled)",
+									"disabled": true
+								},
+								{
+									"key": "category",
+									"value": "1",
+									"description": "(Optional) Order category (e.g., 1 for LimitOrder)",
+									"disabled": true
+								},
+								{
+									"key": "start_time",
+									"value": "{{$timestamp}}",
+									"description": "(Optional) Start time (milliseconds)",
+									"disabled": true
+								},
+								{
+									"key": "end_time",
+									"value": "{{$timestamp}}",
+									"description": "(Optional) End time (milliseconds)",
+									"disabled": true
+								},
+								{
+									"key": "side",
+									"value": "1",
+									"description": "(Optional) Order side (e.g., 1 for OpenLong)",
+									"disabled": true
+								},
+								{
+									"key": "page_num",
+									"value": "1"
+								},
+								{
+									"key": "page_size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get historical orders."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order by External OID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/order/external/:symbol/:external_oid",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"order",
+								"external",
+								":symbol",
+								":external_oid"
+							],
+							"variable": [
+								{
+									"key": "symbol",
+									"value": ""
+								},
+								{
+									"key": "external_oid",
+									"value": ""
+								}
+							]
+						},
+						"description": "Get a specific order by its external order ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order by Order ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/order/get/{{order_id}}",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"order",
+								"get",
+								"{{order_id}}"
+							],
+							"variable": [
+								{
+									"key": "order_id",
+									"value": "order12345"
+								}
+							]
+						},
+						"description": "Get a specific order by its internal order ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Orders by Order IDs (Batch)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/order/batch_query?order_ids=[\"order123\",\"order456\"]",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"order",
+								"batch_query"
+							],
+							"query": [
+								{
+									"key": "order_ids",
+									"value": "[\"order123\",\"order456\"]",
+									"description": "A string representation of a list of order IDs, e.g., [\"id1\",\"id2\"]"
+								}
+							]
+						},
+						"description": "Get multiple orders by their internal order IDs. The order_ids parameter should be a URL-encoded string representation of a JSON array."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order Transactions (Deals)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/order/deal_details/{{order_id}}",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"order",
+								"deal_details",
+								"{{order_id}}"
+							],
+							"variable": [
+								{
+									"key": "order_id",
+									"value": "order12345"
+								}
+							]
+						},
+						"description": "Get transaction details (deals) for a specific order."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order Transactions by Symbol (Deals)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/order/list/order_deals?page_num=1&page_size=20",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"order",
+								"list",
+								"order_deals"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "BTC_USDT",
+									"disabled": true
+								},
+								{
+									"key": "start_time",
+									"value": "{{$timestamp}}",
+									"disabled": true
+								},
+								{
+									"key": "end_time",
+									"value": "{{$timestamp}}",
+									"disabled": true
+								},
+								{
+									"key": "page_num",
+									"value": "1"
+								},
+								{
+									"key": "page_size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get transaction details (deals) by symbol."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing and querying orders."
+		},
+		{
+			"name": "Trigger Order",
+			"item": [
+				{
+					"name": "Get Trigger Orders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/planorder/list/orders?page_num=1&page_size=20",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"planorder",
+								"list",
+								"orders"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "BTC_USDT",
+									"disabled": true
+								},
+								{
+									"key": "states",
+									"value": "1",
+									"description": "Trigger order states (comma-separated, e.g., 1 for Untriggered)",
+									"disabled": true
+								},
+								{
+									"key": "start_time",
+									"value": "{{$timestamp}}",
+									"disabled": true
+								},
+								{
+									"key": "end_time",
+									"value": "{{$timestamp}}",
+									"disabled": true
+								},
+								{
+									"key": "page_num",
+									"value": "1"
+								},
+								{
+									"key": "page_size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get trigger orders (plan orders)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Stop Limit Orders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/stoporder/list/orders?page_num=1&page_size=20",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"stoporder",
+								"list",
+								"orders"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "BTC_USDT",
+									"disabled": true
+								},
+								{
+									"key": "is_finished",
+									"value": "0",
+									"description": "(Optional) 0 for non-terminal, 1 for terminal",
+									"disabled": true
+								},
+								{
+									"key": "start_time",
+									"value": "{{$timestamp}}",
+									"disabled": true
+								},
+								{
+									"key": "end_time",
+									"value": "{{$timestamp}}",
+									"disabled": true
+								},
+								{
+									"key": "page_num",
+									"value": "1"
+								},
+								{
+									"key": "page_size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get stop-limit orders."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing trigger orders (plan orders) and stop-limit orders."
+		},
+		{
+			"name": "Risk Management",
+			"item": [
+				{
+					"name": "Get Risk Limits",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/account/risk_limit",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"account",
+								"risk_limit"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "BTC_USDT",
+									"description": "(Optional) Contract symbol",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get risk limits for contracts."
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Trading Fee",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/account/tiered_fee_rate?symbol=BTC_USDT",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"account",
+								"tiered_fee_rate"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "BTC_USDT",
+									"description": "Contract symbol"
+								}
+							]
+						},
+						"description": "Get user's trading fee rate for a symbol."
+					},
+					"response": []
+				},
+				{
+					"name": "Change Margin",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"positionId\": 123456789,\n  \"amount\": 10.5,\n  \"type\": \"ADD\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/position/change_margin",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"position",
+								"change_margin"
+							]
+						},
+						"description": "Change margin for a position. Type can be 'ADD' or 'SUB'."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Leverage",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/position/leverage?symbol=BTC_USDT",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"position",
+								"leverage"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "BTC_USDT",
+									"description": "Contract symbol"
+								}
+							]
+						},
+						"description": "Get leverage settings for a symbol."
+					},
+					"response": []
+				},
+				{
+					"name": "Change Leverage (by Position ID)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"positionId\": 123456789,\n  \"leverage\": 10\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/position/change_leverage",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"position",
+								"change_leverage"
+							]
+						},
+						"description": "Change leverage for a specific position."
+					},
+					"response": []
+				},
+				{
+					"name": "Change Leverage (by Symbol/Type)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"symbol\": \"BTC_USDT\",\n  \"leverage\": 20,\n  \"openType\": 1,\n  \"positionType\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/position/change_leverage",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"position",
+								"change_leverage"
+							]
+						},
+						"description": "Change leverage by symbol, open type (1: Isolated, 2: Cross), and position type (1: Long, 2: Short)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Position Mode",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mexc_base_url}}/private/position/position_mode",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"position",
+								"position_mode"
+							]
+						},
+						"description": "Get current position mode (1: Hedge, 2: One-Way)."
+					},
+					"response": []
+				},
+				{
+					"name": "Change Position Mode",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"positionMode\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/position/change_position_mode",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"position",
+								"change_position_mode"
+							]
+						},
+						"description": "Change position mode (1: Hedge, 2: One-Way)."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing risk, margin, and leverage."
+		},
+		{
+			"name": "Order Management",
+			"item": [
+				{
+					"name": "Create Order",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"symbol\": \"BTC_USDT\",\n  \"vol\": 0.001,\n  \"side\": 1, \n  \"type\": 1,\n  \"openType\": 1,\n  \"price\": 60000,\n  \"leverage\": 10,\n  \"positionId\": null,\n  \"externalOid\": \"myOrder001\",\n  \"stopLossPrice\": null,\n  \"takeProfitPrice\": null,\n  \"positionMode\": 1,\n  \"reduceOnly\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/order/create",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"order",
+								"create"
+							]
+						},
+						"description": "Create a new order. Refer to CreateOrderRequest in mexcTypes.py for field details (e.g. side: 1-OpenLong, type: 1-PriceLimited, openType: 1-Isolated, positionMode: 1-Hedge)."
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Orders (Batch)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\"orderId1\", \"orderId2\"]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/order/cancel",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"order",
+								"cancel"
+							]
+						},
+						"description": "Cancel multiple orders by their IDs. Body is a JSON array of strings."
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Order by External OID",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"symbol\": \"BTC_USDT\",\n  \"externalOid\": \"my_custom_id_123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/order/cancel_with_external",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"order",
+								"cancel_with_external"
+							]
+						},
+						"description": "Cancel an order using its external order ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel All Orders",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"symbol\": \"BTC_USDT\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/order/cancel_all",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"order",
+								"cancel_all"
+							]
+						},
+						"description": "Cancel all orders, optionally for a specific symbol. Send an empty JSON object {} to cancel all across all symbols."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for creating and cancelling orders."
+		},
+		{
+			"name": "Trigger Order Management",
+			"item": [
+				{
+					"name": "Create Trigger Order",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"symbol\": \"BTC_USDT\",\n  \"vol\": 0.001,\n  \"side\": 1,\n  \"openType\": 1,\n  \"triggerPrice\": 59000,\n  \"triggerType\": 2,\n  \"executeCycle\": 3,\n  \"orderType\": 5,\n  \"trend\": 1,\n  \"positionMode\": 1,\n  \"leverage\": 10,\n  \"price\": null\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/planorder/place",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"planorder",
+								"place"
+							]
+						},
+						"description": "Create a new trigger order (plan order). Refer to TriggerOrderRequest in mexcTypes.py for field details (e.g. side: 1-OpenLong, openType: 1-Isolated, triggerType: 2-LessThanOrEqual, executeCycle: 3-UntilCanceled, orderType: 5-MarketOrder, trend: 1-LatestPrice, positionMode: 1-Hedge)."
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Trigger Orders (Batch)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[{\"id\": \"triggerId1\"}, {\"id\": \"triggerId2\"}]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/planorder/cancel",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"planorder",
+								"cancel"
+							]
+						},
+						"description": "Cancel multiple trigger orders. Body is a JSON array of objects, each with an 'id' key."
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel All Trigger Orders",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"symbol\": \"BTC_USDT\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/planorder/cancel_all",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"planorder",
+								"cancel_all"
+							]
+						},
+						"description": "Cancel all trigger orders, optionally for a specific symbol. Send an empty JSON object {} to cancel all across all symbols."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing trigger orders (plan orders)."
+		},
+		{
+			"name": "Stop Limit Order Management",
+			"item": [
+				{
+					"name": "Cancel Stop Limit Order",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[{\"stopPlanOrderId\": 12345}]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/stoporder/cancel",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"stoporder",
+								"cancel"
+							]
+						},
+						"description": "Cancel a stop-limit order. Body is a JSON array containing one object with 'stopPlanOrderId'."
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel All Stop Limit Orders",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"symbol\": \"BTC_USDT\",\n  \"positionId\": null\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/stoporder/cancel_all",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"stoporder",
+								"cancel_all"
+							]
+						},
+						"description": "Cancel all stop-limit orders, optionally for a symbol or position ID. Send an empty JSON object {} to cancel all."
+					},
+					"response": []
+				},
+				{
+					"name": "Change Stop Limit Trigger Price (for Order)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderId\": 123456789,\n  \"stopLossPrice\": 58000,\n  \"takeProfitPrice\": 62000\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/stoporder/change_price",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"stoporder",
+								"change_price"
+							]
+						},
+						"description": "Change stop-loss/take-profit prices for an existing stop-limit order attached to an order."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Stop Limit Trigger Plan Price",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"stopPlanOrderId\": 98765,\n  \"stopLossPrice\": 58500,\n  \"takeProfitPrice\": 61500\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/stoporder/change_plan_price",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"stoporder",
+								"change_plan_price"
+							]
+						},
+						"description": "Update stop-loss/take-profit prices for an existing stop-limit plan order."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing stop-limit orders."
+		},
+		{
+			"name": "Convenience Methods",
+			"item": [
+				{
+					"name": "Create Market Order",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"symbol\": \"ETH_USDT\",\n  \"side\": 1,\n  \"vol\": 0.1,\n  \"leverage\": 10,\n  \"externalOid\": \"marketOrder002\",\n  \"openType\": 1,\n  \"type\": 5\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/order/create",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"order",
+								"create"
+							]
+						},
+						"description": "Convenience method to create a market order (calls /private/order/create). 'openType' is 1 (Isolated), 'type' is 5 (MarketOrder)."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Stop Loss Order",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"symbol\": \"ETH_USDT\",\n  \"side\": 4,\n  \"vol\": 0.1,\n  \"leverage\": 20,\n  \"openType\": 1,\n  \"orderType\": 5,\n  \"executeCycle\": 3,\n  \"trend\": 1,\n  \"triggerPrice\": 3000,\n  \"triggerType\": 2\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mexc_base_url}}/private/planorder/place",
+							"host": [
+								"{{mexc_base_url}}"
+							],
+							"path": [
+								"private",
+								"planorder",
+								"place"
+							]
+						},
+						"description": "Convenience method to create a stop loss order (calls /private/planorder/place). 'side' (e.g. 4 for CloseLong), 'triggerType' (e.g. 2 for LessThanOrEqual if side is CloseLong, 1 for GreaterThanOrEqual if side is CloseShort), 'orderType' is 5 (MarketOrder), 'executeCycle' is 3 (UntilCanceled), 'trend' is 1 (LatestPrice)."
+					},
+					"response": []
+				}
+			],
+			"description": "Convenience methods that simplify common order creation tasks."
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// CryptoJS (MD5) is available in Postman's sandbox",
+					"function get_md5(str) {",
+					"    return CryptoJS.MD5(str).toString();",
+					"}",
+					"",
+					"function get_g(auth, ts) {",
+					"    const md5_hash = get_md5(auth + ts);",
+					"    return md5_hash.substring(7); // Python's md5_hash[7:]",
+					"}",
+					"",
+					"function get_sign(auth, formdataStr, ts) {",
+					"    const g = get_g(auth, ts);",
+					"    return get_md5(ts + formdataStr + g);",
+					"}",
+					"",
+					"function generateRandomHex(length) {",
+					"    let result = '';",
+					"    const characters = '0123456789abcdef';",
+					"    for (let i = 0; i < length; i++) {",
+					"        result += characters.charAt(Math.floor(Math.random() * characters.length));",
+					"    }",
+					"    return result;",
+					"}",
+					"",
+					"// --- Main Pre-request Script Logic ---",
+					"const authToken = pm.variables.get(\"mexc_token\");",
+					"if (!authToken) {",
+					"    console.error(\"ERROR: mexc_token environment variable is not set!\");",
+					"    pm.execution.skipRequest(\"mexc_token environment variable is not set\"); // Skip if token missing",
+					"    return;",
+					"}",
+					"",
+					"const ts = new Date().getTime().toString();",
+					"const chash = generateRandomHex(32);",
+					"",
+					"let infoForGetData; // This corresponds to 'info' arg in Python's get_data",
+					"let actualRequestBodyForPost = null; // For POST, this will be the final body",
+					"",
+					"if (pm.request.method === \"GET\") {",
+					"    infoForGetData = {};",
+					"    pm.request.url.query.each(param => {",
+					"        if (!param.disabled) {",
+					"            infoForGetData[param.key] = param.value;",
+					"        }",
+					"    });",
+					"    if (Object.keys(infoForGetData).length === 0) {",
+					"        infoForGetData = null; // Match python behavior if no params",
+					"    }",
+					"} else if ([\"POST\", \"PUT\", \"PATCH\", \"DELETE\"].includes(pm.request.method)) {",
+					"    if (pm.request.body && pm.request.body.raw) {",
+					"        try {",
+					"            infoForGetData = JSON.parse(pm.request.body.raw);",
+					"        } catch (e) {",
+					"            console.warn(\"Could not parse request body as JSON for signing. Treating as null. Error:\", e);",
+					"            infoForGetData = null; ",
+					"        }",
+					"    } else {",
+					"        infoForGetData = null; // No body, treat as null",
+					"    }",
+					"} else {",
+					"    infoForGetData = null; // Default for other methods",
+					"}",
+					"",
+					"// Replicating Python's get_data(info, auth) behavior",
+					"let data_for_return_from_get_data;",
+					"let form_data_obj_for_signature;",
+					"",
+					"let temp_info_for_data_spread = {};",
+					"// Only spread infoForGetData if it's a dictionary (object and not an array)",
+					"if (typeof infoForGetData === 'object' && infoForGetData !== null && !Array.isArray(infoForGetData)) {",
+					"    temp_info_for_data_spread = infoForGetData;",
+					"}",
+					"",
+					"// This is 'data' (or 'signed_data') returned by python's get_data",
+					"data_for_return_from_get_data = {",
+					"    ...temp_info_for_data_spread,",
+					"    \"chash\": chash,",
+					"    \"ts\": ts",
+					"};",
+					"",
+					"// This is 'form_data' that gets JSON.stringified for the signature",
+					"if (Array.isArray(infoForGetData)) {",
+					"    form_data_obj_for_signature = infoForGetData;",
+					"} else {",
+					"    // If infoForGetData was a dict, null, or anything else (not a list), ",
+					"    // form_data_for_signature is data_for_return_from_get_data",
+					"    form_data_obj_for_signature = data_for_return_from_get_data;",
+					"}",
+					"const form_data_for_signature_str = JSON.stringify(form_data_obj_for_signature);",
+					"",
+					"const signature = get_sign(authToken, form_data_for_signature_str, ts);",
+					"",
+					"// Set Headers",
+					"pm.request.headers.upsert({ key: \"x-mxc-sign\", value: signature });",
+					"pm.request.headers.upsert({ key: \"x-mxc-nonce\", value: ts });",
+					"pm.request.headers.upsert({ key: \"Authorization\", value: authToken });",
+					"pm.request.headers.upsert({ key: \"Content-Type\", value: \"application/json\" });",
+					"pm.request.headers.upsert({ key: \"Accept\", value: \"*/*\" });",
+					"pm.request.headers.upsert({ key: \"Language\", value: \"English\" });",
+					"",
+					"try {",
+					"    const baseUrl = pm.variables.get(\"mexc_base_url\");",
+					"    if (baseUrl) {",
+					"        const urlObject = new URL(baseUrl);",
+					"        pm.request.headers.upsert({ key: \"Origin\", value: urlObject.origin });",
+					"    } else {",
+					"        pm.request.headers.upsert({ key: \"Origin\", value: \"https://futures.mexc.com\" });",
+					"    }",
+					"} catch (e) {",
+					"    console.warn(\"Could not parse mexc_base_url to set Origin header:\", e);",
+					"    pm.request.headers.upsert({ key: \"Origin\", value: \"https://futures.mexc.com\" });",
+					"}",
+					"",
+					"// Modify the actual request body for POST/PUT etc. based on Python client logic",
+					"// Python: body_data = signed_data if data is not None and isinstance(data, dict) and not isinstance(data, list) else data",
+					"// JS: actualRequestBodyForPost = (infoForGetData is dict) ? data_for_return_from_get_data : infoForGetData",
+					"",
+					"if ([\"POST\", \"PUT\", \"PATCH\", \"DELETE\"].includes(pm.request.method)) {",
+					"    if (infoForGetData !== null && typeof infoForGetData === 'object' && !Array.isArray(infoForGetData)) {",
+					"        // Original body (infoForGetData) was a dictionary. Sent body is data_for_return_from_get_data.",
+					"        actualRequestBodyForPost = data_for_return_from_get_data;",
+					"    } else {",
+					"        // Original body was a list, null, or not an object. Sent body is infoForGetData (original body).",
+					"        actualRequestBodyForPost = infoForGetData;",
+					"    }",
+					"",
+					"    // Update Postman's request body",
+					"    // Ensure body mode is 'raw' and options are set for JSON",
+					"    if (!pm.request.body || pm.request.body.mode !== 'raw') {",
+					"        pm.request.body = { mode: 'raw', raw: '', options: { raw: { language: 'json' } } };",
+					"    } else if (!pm.request.body.options || !pm.request.body.options.raw) {",
+					"         pm.request.body.options = { raw: { language: 'json' } };",
+					"    }",
+					"    pm.request.body.update(JSON.stringify(actualRequestBodyForPost)); // Handles null by sending \"null\"",
+					"}",
+					"",
+					"// Logging for debugging (optional, can be commented out)",
+					"console.log(\"Pre-request Script for:\", pm.request.method, pm.request.url.getPath());",
+					"console.log(\"Timestamp (ts):\", ts);",
+					"console.log(\"Chash:\", chash);",
+					"console.log(\"Info for get_data (original params/body from Postman):\", JSON.stringify(infoForGetData));",
+					"console.log(\"Form_data_obj for signature:\", JSON.stringify(form_data_obj_for_signature));",
+					"console.log(\"Form_data string for signature:\", form_data_for_signature_str);",
+					"console.log(\"Signature (x-mxc-sign):\", signature);",
+					"// if (pm.request.method !== \"GET\") {",
+					"//    console.log(\"Actual request body being sent:\", pm.request.body ? pm.request.body.raw : \"No Body\");",
+					"// }"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "mexc_base_url",
+			"value": "https://futures.testnet.mexc.com/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "mexc_token",
+			"value": "WEBc792bd32c72624f0b54e93648e04bca6d3803206bd102e96f2e4775e402d2a3c",
+			"type": "string"
+		}
+	]
+}
